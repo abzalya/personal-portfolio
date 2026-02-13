@@ -1,0 +1,27 @@
+{
+  "experience": [
+    {
+      "company": "Company Name",
+      "role": "Your Role",
+      "period": "2024 - Present",
+      "description": "Description of what you did.",
+      "technologies": ["TypeScript", "React", "Next.js"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University Name",
+      "degree": "Your Degree",
+      "period": "2020 - 2024"
+    }
+  ],
+  "skills": ["TypeScript", "React", "Next.js", "Python", "CSS"],
+  "projects": [
+    {
+      "name": "Personal Website",
+      "description": "Portfolio website for photography and coding projects.",
+      "url": "#",
+      "technologies": ["Next.js", "TypeScript", "CSS Modules"]
+    }
+  ]
+}

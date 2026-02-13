@@ -1,0 +1,379 @@
+PERSONAL PORTFOLIO WEBSITE — DOCUMENTATION & GUIDE
+====================================================
+
+Tech Stack: Next.js 16, TypeScript, CSS Modules
+Content: MDX files (blog/projects), JSON (CV data)
+Dev Server: npm run dev → http://localhost:3000
+Build: npm run build
+
+
+TABLE OF CONTENTS
+-----------------
+1. Project Structure
+2. What Each File Does
+3. How Content Works
+4. How to Add/Edit Photography Projects
+5. How to Add/Edit Blog Posts
+6. How to Edit Your CV
+7. How to Replace Placeholder Images
+8. How to Change Site Text & Styling
+9. How to Add Your Instagram Link
+10. Useful Commands
+
+
+=====================================
+1. PROJECT STRUCTURE
+=====================================
+
+002 - Personal Website/
+│
+├── content/                          ← YOUR CONTENT LIVES HERE
+│   ├── photography/projects/         ← One .mdx file per photo project
+│   │   ├── bench.mdx
+│   │   └── thirteen.mdx
+│   ├── blog/                         ← One .mdx file per blog post
+│   │   └── first-post.mdx
+│   └── coding/
+│       └── cv.json                   ← Your CV/resume data
+│
+├── public/images/                    ← YOUR IMAGES LIVE HERE
+│   └── photography/
+│       ├── hero.jpg                  ← Photography home featured image
+│       ├── gallery/                  ← Photography home gallery (01-06.jpg)
+│       └── projects/
+│           ├── bench/                ← Images for "Bench" project
+│           │   ├── hero.jpg          ← Full-width banner at top of project page
+│           │   ├── thumb.jpg         ← Thumbnail on projects listing
+│           │   ├── 01.jpg - 04.jpg   ← Gallery images within project
+│           └── thirteen/             ← Images for "Thirteen" project
+│               └── (same structure)
+│
+├── src/
+│   ├── app/                          ← PAGES (each folder = a URL route)
+│   │   ├── layout.tsx                ← Root HTML wrapper (applies to all pages)
+│   │   ├── globals.css               ← Global styles (colors, fonts, reset)
+│   │   ├── page.tsx                  ← Landing page (/)
+│   │   ├── page.module.css           ← Landing page styles
+│   │   ├── photography/
+│   │   │   ├── layout.tsx            ← Photography wrapper (nav + footer)
+│   │   │   ├── page.tsx              ← Photography home (/photography)
+│   │   │   ├── projects/
+│   │   │   │   ├── page.tsx          ← Projects grid (/photography/projects)
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx      ← Single project (/photography/projects/bench)
+│   │   │   ├── blog/
+│   │   │   │   ├── page.tsx          ← Blog listing (/photography/blog)
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.tsx      ← Single blog post (/photography/blog/first-post)
+│   │   │   └── contact/
+│   │   │       └── page.tsx          ← Contact page (/photography/contact)
+│   │   └── coding/
+│   │       └── page.tsx              ← CV page (/coding)
+│   │
+│   ├── components/                   ← REUSABLE UI PIECES
+│   │   ├── PhotographyNav/           ← Top navigation bar
+│   │   ├── Footer/                   ← Bottom footer bar
+│   │   ├── ImageGrid/                ← Grid of images (used on home + project pages)
+│   │   ├── ProjectCard/              ← Project thumbnail + title card
+│   │   ├── ProjectNav/               ← Previous/Next project links
+│   │   ├── BlogPostCard/             ← Blog listing card (date, title, excerpt)
+│   │   └── InstagramIcon/            ← Instagram SVG icon
+│   │
+│   └── lib/                          ← UTILITIES
+│       ├── content.ts                ← Reads MDX/JSON files from content/ folder
+│       └── types.ts                  ← TypeScript type definitions
+│
+├── .gitignore                        ← Files git should ignore
+├── package.json                      ← Dependencies and scripts
+├── tsconfig.json                     ← TypeScript config
+└── next.config.ts                    ← Next.js config
+
+
+=====================================
+2. WHAT EACH FILE DOES
+=====================================
+
+PAGES (src/app/)
+  layout.tsx              Sets <html> and <body> tags, loads global CSS, sets page title
+  page.tsx (root)         The split-screen landing page: Photography on the left, Code on the right
+  photography/layout.tsx  Wraps all /photography/* pages with the nav bar and footer
+  photography/page.tsx    Photography home: tagline text, hero image, and 6-image gallery
+  photography/projects/page.tsx         Lists all projects as a 2-column thumbnail grid
+  photography/projects/[slug]/page.tsx  Individual project: hero image, title, description, gallery, prev/next links
+  photography/blog/page.tsx             Lists all blog posts
+  photography/blog/[slug]/page.tsx      Renders a single blog post from MDX
+  photography/contact/page.tsx          Contact page with email and Instagram
+  coding/page.tsx                       CV page: experience, education, skills, projects
+
+COMPONENTS (src/components/)
+  PhotographyNav    Header bar — "Abzal Amirbay" on left, "Projects | Contact | Instagram" on right
+  Footer            Footer bar — "ABZAL AMIRBAY" on left, Instagram icon on right
+  ImageGrid         CSS grid of images. Takes an array of {src, alt} and a column count (2 or 3)
+  ProjectCard       A clickable card: thumbnail image with project name below
+  ProjectNav        "← Previous Project" / "Next Project →" links at bottom of project pages
+  BlogPostCard      A clickable card: date, title, excerpt for blog listing
+  InstagramIcon     Inline SVG for the Instagram logo
+
+UTILITIES (src/lib/)
+  content.ts        Functions that read your content/ folder:
+                      getProjects()         → returns all projects sorted by order
+                      getProjectBySlug(s)   → returns one project with its MDX body
+                      getBlogPosts()        → returns all blog posts sorted by date (newest first)
+                      getBlogPostBySlug(s)  → returns one blog post with its MDX body
+                      getCvData()           → returns your CV data from cv.json
+  types.ts          TypeScript interfaces: Project, BlogPost, CvData, etc.
+
+
+=====================================
+3. HOW CONTENT WORKS
+=====================================
+
+Content is stored as plain files in the content/ folder — NOT in the code.
+This means you can add, edit, or remove content without touching any .tsx files.
+
+PHOTOGRAPHY PROJECTS use .mdx files with "frontmatter" (the --- block at the top):
+
+    ---
+    title: "Project Name"
+    description: "A short description"
+    thumbnail: "/images/photography/projects/project-name/thumb.jpg"
+    heroImage: "/images/photography/projects/project-name/hero.jpg"
+    images:
+      - src: "/images/photography/projects/project-name/01.jpg"
+        alt: "Description of image"
+      - src: "/images/photography/projects/project-name/02.jpg"
+        alt: "Description of image"
+    order: 1
+    ---
+
+    Optional body text here (supports **bold**, *italic*, links, etc.)
+
+BLOG POSTS use .mdx files:
+
+    ---
+    title: "Post Title"
+    date: "2026-02-13"
+    excerpt: "Short summary shown on the listing page."
+    ---
+
+    Your blog content here. Full markdown support.
+
+    You can use **bold**, *italic*, [links](https://example.com),
+    headings, lists, and more.
+
+CV DATA uses a JSON file (content/coding/cv.json) with structured fields.
+
+
+=====================================
+4. HOW TO ADD/EDIT PHOTOGRAPHY PROJECTS
+=====================================
+
+TO ADD A NEW PROJECT:
+
+  Step 1: Create a folder for the project images
+    public/images/photography/projects/my-new-project/
+      hero.jpg    ← wide banner image (recommended: 1600x900 or similar 16:9)
+      thumb.jpg   ← thumbnail (recommended: 800x600 or similar 4:3)
+      01.jpg      ← gallery images (any aspect ratio, will be cropped to 3:2)
+      02.jpg
+      (as many as you want)
+
+  Step 2: Create the content file
+    content/photography/projects/my-new-project.mdx
+
+    With this content:
+    ---
+    title: "My New Project"
+    description: "What this project is about."
+    thumbnail: "/images/photography/projects/my-new-project/thumb.jpg"
+    heroImage: "/images/photography/projects/my-new-project/hero.jpg"
+    images:
+      - src: "/images/photography/projects/my-new-project/01.jpg"
+        alt: "First image"
+      - src: "/images/photography/projects/my-new-project/02.jpg"
+        alt: "Second image"
+    order: 3
+    ---
+
+  Step 3: That's it. The project will automatically appear on /photography/projects
+
+  IMPORTANT: The filename (my-new-project.mdx) becomes the URL slug:
+  /photography/projects/my-new-project
+
+  The "order" field controls the sort order (1 = first, 2 = second, etc.)
+  It also determines the prev/next navigation order.
+
+TO EDIT A PROJECT:
+  Just edit the .mdx file in content/photography/projects/
+
+TO DELETE A PROJECT:
+  Delete the .mdx file and optionally the image folder.
+
+
+=====================================
+5. HOW TO ADD/EDIT BLOG POSTS
+=====================================
+
+TO ADD A NEW BLOG POST:
+
+  Create a file: content/blog/my-post-title.mdx
+
+    ---
+    title: "My Post Title"
+    date: "2026-02-15"
+    excerpt: "A brief summary of the post."
+    ---
+
+    Write your post here using markdown.
+
+    ## Subheading
+
+    A paragraph of text with **bold** and *italic*.
+
+    - Bullet point one
+    - Bullet point two
+
+  The filename becomes the URL: /photography/blog/my-post-title
+  Posts are automatically sorted by date (newest first).
+
+TO EDIT: Edit the .mdx file.
+TO DELETE: Delete the .mdx file.
+
+
+=====================================
+6. HOW TO EDIT YOUR CV
+=====================================
+
+Edit the file: content/coding/cv.json
+
+The structure is:
+
+{
+  "experience": [
+    {
+      "company": "Company Name",
+      "role": "Your Job Title",
+      "period": "2024 - Present",
+      "description": "What you did there.",
+      "technologies": ["TypeScript", "React"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University Name",
+      "degree": "BSc Computer Science",
+      "period": "2020 - 2024"
+    }
+  ],
+  "skills": ["TypeScript", "React", "Python"],
+  "projects": [
+    {
+      "name": "Project Name",
+      "description": "What it does.",
+      "url": "https://github.com/you/project",
+      "technologies": ["Next.js"]
+    }
+  ]
+}
+
+Add more entries by adding objects to each array.
+Set "url" to "#" if you don't have a link for a project yet.
+
+
+=====================================
+7. HOW TO REPLACE PLACEHOLDER IMAGES
+=====================================
+
+All images live in: public/images/photography/
+
+Simply replace the placeholder .jpg files with your real photos.
+Keep the same filenames, or update the paths in the corresponding .mdx files.
+
+Recommended sizes (these aren't strict, images will be resized/cropped):
+  hero.jpg (photography home)     → tall portrait, e.g. 1200x1600
+  gallery/01-06.jpg               → landscape, e.g. 800x600
+  projects/*/hero.jpg             → wide landscape, e.g. 1600x900
+  projects/*/thumb.jpg            → landscape, e.g. 800x600
+  projects/*/01.jpg etc.          → any size, will be cropped to 3:2
+
+The homepage gallery images are currently hardcoded in:
+  src/app/photography/page.tsx
+
+To change which images appear on the homepage gallery, edit the
+galleryImages array at the top of that file.
+
+
+=====================================
+8. HOW TO CHANGE SITE TEXT & STYLING
+=====================================
+
+CHANGE SITE-WIDE COLORS & FONTS:
+  Edit src/app/globals.css — the :root section has CSS variables:
+    --color-black, --color-white, --color-gray, --color-light-gray
+    --font-family (currently Helvetica)
+    --spacing-xs through --spacing-xl
+
+CHANGE THE PHOTOGRAPHY HOME TAGLINE:
+  Edit src/app/photography/page.tsx — find the <p> tag with the tagline text
+
+CHANGE THE CONTACT PAGE TEXT/EMAIL:
+  Edit src/app/photography/contact/page.tsx
+
+CHANGE THE LANDING PAGE LABELS:
+  Edit src/app/page.tsx — change "Photography" and "Code" text
+
+CHANGE NAVIGATION LINKS:
+  Edit src/components/PhotographyNav/PhotographyNav.tsx
+
+CHANGE FOOTER TEXT:
+  Edit src/components/Footer/Footer.tsx
+
+CHANGE PAGE TITLE (browser tab):
+  Edit src/app/layout.tsx — the metadata.title field
+
+STYLING:
+  Each page and component has a .module.css file next to it.
+  CSS Modules scope styles to that component — you won't break other
+  pages by editing one file's styles. Change fonts, spacing, colors,
+  grid layouts, etc. in the corresponding .module.css file.
+
+
+=====================================
+9. HOW TO ADD YOUR INSTAGRAM LINK
+=====================================
+
+The Instagram link appears in two places. Replace the href="#" with your URL:
+
+  1. src/components/PhotographyNav/PhotographyNav.tsx
+     Find: href="#"
+     Change to: href="https://instagram.com/yourusername"
+
+  2. src/components/Footer/Footer.tsx
+     Same change.
+
+  3. src/app/photography/contact/page.tsx
+     Same change.
+
+
+=====================================
+10. USEFUL COMMANDS
+=====================================
+
+Run these from the project folder in your terminal:
+
+  npm run dev       Start the development server (http://localhost:3000)
+                    Auto-refreshes when you save files.
+
+  npm run build     Build for production. Checks for errors.
+                    Run this before deploying to make sure everything works.
+
+  npm run start     Start the production server (after building).
+
+  Ctrl+C            Stop the running server.
+
+WORKFLOW TIP:
+  Keep "npm run dev" running while you edit. The browser will auto-refresh
+  every time you save a file, so you can see changes instantly.
+
+  If something breaks, check the terminal — it will show error messages
+  with the file and line number.
