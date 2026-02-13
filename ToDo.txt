@@ -1,0 +1,4 @@
+Added the blog button for the navigation.
+from the home page of photography i need to be able to click my name and go back to the landing page. currently that behaviour is in the header file. i dont know how to make it a separate behaviour jsut for the ome page. 
+design something nice looking for the landing page. currently just white and black. not interesting. 
+Edit the CV section and add links to linkedin & github maybe even links to the project repos. 
