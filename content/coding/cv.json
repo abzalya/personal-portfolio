@@ -1,27 +1,46 @@
 {
   "experience": [
     {
-      "company": "Company Name",
-      "role": "Your Role",
-      "period": "2024 - Present",
+      "company": "Inelco Hunter Ltd.",
+      "role": "Embedded & Electrical Engineer",
+      "period": "March 2025 - Present",
       "description": "Description of what you did.",
-      "technologies": ["TypeScript", "React", "Next.js"]
+      "technologies": ["C++", "python", "Excel", "Altium Designer", "Fusion 360", "STM32", "RasberryPi"]
+    },
+    {
+      "company": "Potenza Technology Ltd. | Iveco Group",
+      "role": "Hardware Engineer",
+      "period": "September 2022 - September 2023",
+      "description": "Description of what you did.",
+      "technologies": ["C++", "Excel", "Altium Designer", "Fusion 360", "Matlab"]
     }
   ],
   "education": [
     {
-      "institution": "University Name",
-      "degree": "Your Degree",
-      "period": "2020 - 2024"
+      "institution": "University of Warwick",
+      "degree": "MEng Electrical & Electronic Engineering",
+      "period": "2019 - 2024"
     }
   ],
-  "skills": ["TypeScript", "React", "Next.js", "Python", "CSS"],
+  "skills": ["Python", "C++", "PostgreSQL", "TypeScript", "React", "Next.js", "HTML", "CSS", "Altium Designer", "3D CAD", "Embedded Systems", "Excel"],
   "projects": [
     {
       "name": "Personal Website",
       "description": "Portfolio website for photography and coding projects.",
-      "url": "#",
+      "url": "/",
       "technologies": ["Next.js", "TypeScript", "CSS Modules"]
+    },
+    {
+      "name": "Telecom Company Customer Churn",
+      "description": "Churn prediction of a customer base of a subscription business.",
+      "url": "#",
+      "technologies": ["PostgreSQL", "Excel", "Tableau", "Machine Learning", "Python", "pandas", "numpy", "scikit-learn", "XGBoost"]
+    },
+    {
+      "name": "Data-Driven FPL Team Optimizer",
+      "description": "Full-Stack Web Application for a Team optimizer for Fantasy Premier League game using machine learning.",
+      "url": "#",
+      "technologies": ["S1", "S2", "S3"]
     }
   ]
 }

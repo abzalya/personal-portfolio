@@ -12,6 +12,9 @@ export default function PhotographyNav() {
         <Link href="/photography/projects" className={styles.link}>
           Projects
         </Link>
+        <Link href="/photography/blog" className={styles.link}>
+          Blog
+        </Link>
         <Link href="/photography/contact" className={styles.link}>
           Contact
         </Link>
