@@ -9,6 +9,7 @@ const galleryImages = [
   { src: "/images/photography/gallery/04.jpg", alt: "Gallery image 4" },
   { src: "/images/photography/gallery/05.jpg", alt: "Gallery image 5" },
   { src: "/images/photography/gallery/06.jpg", alt: "Gallery image 6" },
+  { src: "/images/photography/gallery/000092750021.png", alt: "Gallery image 7" },
 ];
 
 export default function PhotographyHome() {
