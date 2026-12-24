@@ -1,58 +1,26 @@
-# Personal Portfolio Website — Abzal Amirbay
+# Personal website
 
-## Project Overview
-Personal portfolio combining photography and coding in one site. Minimal, clean, black & white design inspired by Squarespace. See `Personal Website.pdf` for the original spec and screenshots.
-
-## Tech Stack
-- **Next.js 16** (App Router, Turbopack)
-- **TypeScript**
-- **CSS Modules** (co-located `.module.css` per component/page)
-- **MDX** via `next-mdx-remote/rsc` + `gray-matter` for content
-- No Tailwind, no external CSS framework, no icon libraries
-
-## Site Routes
-```
-/                              → Split-screen landing (Photography | Code)
-/photography                   → Hero + gallery grid
-/photography/projects          → 2-column project thumbnails
-/photography/projects/[slug]   → Project detail (hero, gallery, prev/next)
-/photography/blog              → Blog listing
-/photography/blog/[slug]       → Blog post (MDX rendered)
-/photography/contact           → Email + Instagram
-/coding                        → Full CV page
-```
-
-## Key Directories
-- `content/photography/projects/*.mdx` — photography project data (frontmatter + optional body)
-- `content/blog/*.mdx` — blog posts
-- `content/coding/cv.json` — CV structured data
-- `public/images/photography/` — all photography images (hero, gallery, project folders)
-- `src/lib/content.ts` — content reading utilities (getProjects, getBlogPosts, getCvData, etc.)
-- `src/lib/types.ts` — TypeScript interfaces (Project, BlogPost, CvData)
-- `src/components/` — reusable components (PhotographyNav, Footer, ImageGrid, ProjectCard, ProjectNav, BlogPostCard, InstagramIcon)
-
-## Content System
-- **Projects**: one `.mdx` file per project in `content/photography/projects/`. Filename = URL slug. Frontmatter has title, description, thumbnail, heroImage, images array, order.
-- **Blog**: one `.mdx` file per post in `content/blog/`. Filename = URL slug. Frontmatter has title, date, excerpt.
-- **CV**: single JSON file at `content/coding/cv.json` with experience, education, skills, projects arrays.
-- **Gallery images** on photography home are hardcoded in `src/app/photography/page.tsx`.
-
-## Architecture Decisions
-- All pages are server components (no "use client" needed)
-- `photography/layout.tsx` wraps all /photography/* routes with nav + footer
-- `coding/page.tsx` has its own inline header (links back to / and /photography)
-- Instagram links are placeholder `href="#"` in three places: PhotographyNav, Footer, contact page
-- Placeholder images generated with Pillow — swap with real photos
+`GUIDE.txt` explains how to add projects, posts, images and CV entries. Update it when a route, component or content field changes.
 
 ## Commands
-```
-npm run dev       # Start dev server (localhost:3000)
-npm run build     # Production build
-npm run start     # Start production server
-```
+- `npm run dev`: dev server on http://localhost:3000
+- `npx tsc --noEmit`: type check, the only quick check. There is no linter and there are no tests.
+- `npm run build`: production build. Run it before publishing, because it also renders every page.
 
-## Style
-- Design: minimal, generous whitespace, black & white, Helvetica
-- CSS variables defined in `src/app/globals.css` (:root block)
-- No gradients, no animations beyond subtle hover transitions
-- Responsive: grids collapse to 1-column at 768px, landing page stacks vertically
+## Gotchas
+- Every page is rendered at build time from the files in `content/`. On a production server, a content edit shows only after a new build.
+- `src/lib/content.ts` reads files with `fs`, so only server components can use it. There are no client components yet.
+- Frontmatter and `cv.json` are cast to types, not checked. A missing `thumbnail` or `heroImage` passes the type check and shows up only on the page.
+- The gallery on `/photography` is a list in `src/app/photography/page.tsx`, not in `content/`.
+- `globals.css` removes list bullets, link colours and underlines everywhere. New text styles have to add them back.
+
+## Design decisions
+From the original spec (`Personal Website.pdf`):
+- Black and white, Helvetica, no gradients.
+- Gallery grids have 3 columns, the projects page has 2.
+
+From the first version:
+- CSS Modules only, one file next to each page or component. No Tailwind, CSS framework or icon library. The one icon is an inline SVG.
+- Colours come from the variables in `globals.css`, never from a value in a page or component. Nearly all spacing does too.
+- Plenty of white space. The only motion is a small transition on hover.
+- One breakpoint, 768px. Below it, grids become one column and the landing page stacks.
