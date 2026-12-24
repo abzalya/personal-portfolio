@@ -25,7 +25,7 @@ TABLE OF CONTENTS
 1. PROJECT STRUCTURE
 =====================================
 
-002 - Personal Website/
+personal-website/
 │
 ├── content/                          ← YOUR CONTENT LIVES HERE
 │   ├── photography/projects/         ← One .mdx file per photo project
