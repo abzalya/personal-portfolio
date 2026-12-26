@@ -9,18 +9,14 @@
 
 ## Gotchas
 - Every page is rendered at build time from the files in `content/`. On a production server, a content edit shows only after a new build.
-- `src/lib/content.ts` reads files with `fs`, so only server components can use it. There are no client components yet.
-- Frontmatter and `cv.json` are cast to types, not checked. A missing `thumbnail` or `heroImage` passes the type check and shows up only on the page.
-- The gallery on `/photography` is a list in `src/app/photography/page.tsx`, not in `content/`.
-- `globals.css` removes list bullets, link colours and underlines everywhere. New text styles have to add them back.
+- `src/lib/content.ts` reads files with `fs`, so only server components can use it. The client components are `TabbedPanel` and the parts in `components/Photographs`.
+- Frontmatter is cast to types, not checked. A missing `thumbnail` or `heroImage` passes the type check and shows up only on the page.
+- The photographs on `/photographs` are a list in `content/photographs.json`. The photo projects at `/photography/projects` are `.mdx` files.
+- `globals.css` is an unchanged copy of `assets/identity.css` from the skill `abzal-identity`. Put additions in `site.css`.
 
 ## Design decisions
-From the original spec (`Personal Website.pdf`):
-- Black and white, Helvetica, no gradients.
-- Gallery grids have 3 columns, the projects page has 2.
-
-From the first version:
-- CSS Modules only, one file next to each page or component. No Tailwind, CSS framework or icon library. The one icon is an inline SVG.
-- Colours come from the variables in `globals.css`, never from a value in a page or component. Nearly all spacing does too.
-- Plenty of white space. The only motion is a small transition on hover.
-- One breakpoint, 768px. Below it, grids become one column and the landing page stacks.
+The design is the skill `abzal-identity`. Its specs for Home, Photographs and CV decide what is on those pages. It replaces the old spec in `Personal Website.pdf`.
+- Use the class names of the identity as they are. No CSS Modules, no Tailwind, no CSS framework, no icon library, no font package.
+- Colours and spacing come from the variables in `globals.css`, never from a value in a page or component.
+- Nothing moves. The breakpoint is 620px.
+- CV facts come only from the page "CV bank" in Notion.
