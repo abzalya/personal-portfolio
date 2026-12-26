@@ -1,30 +1,28 @@
-import InstagramIcon from "@/components/InstagramIcon/InstagramIcon";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
+import site from "../../../../content/site.json";
+import PageLink from "@/components/PageLink/PageLink";
+
+export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
+  const links = [
+    { name: site.email, to: "email", known: site.email },
+    { name: "GitHub", to: "github", known: site.github },
+    { name: "LinkedIn", to: "linkedin", known: site.linkedin },
+    { name: "Instagram", to: "instagram", known: site.instagram },
+  ].filter((link) => link.known);
+
   return (
-    <div className={styles.page}>
-      <div className={styles.content}>
-        <div className={styles.left}>
-          <h1 className={styles.title}>Contact</h1>
-          <p className={styles.text}>Thanks for stopping by.</p>
-        </div>
-        <div className={styles.right}>
-          <p className={styles.label}>WIP</p>
-          <a href="mailto:aamirbay@me.com" className={styles.email}>
-            aamirbay@me.com
-          </a>
-          <a
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.instagram}
-            aria-label="Instagram"
-          >
-            <InstagramIcon size={24} />
-          </a>
-        </div>
-      </div>
-    </div>
+    <main className="panel">
+      <h1>Contact</h1>
+      <p>Thanks for stopping by.</p>
+      <ul>
+        {links.map((link) => (
+          <li key={link.to}>
+            <PageLink to={link.to}>{link.name}</PageLink>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }
