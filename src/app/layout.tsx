@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "./old.css";
 import "./globals.css";
 import "./site.css";
 
