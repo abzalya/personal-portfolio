@@ -1,5 +1,12 @@
 # Notes
 
+## 2026-12-26
+- Changed the whole site to the design of the skill `abzal-identity`. The commit before this work is `bf88e93e3288b621bae10b2946205ec3975bbc64`.
+- `/coding` is now `/cv`, and `/photography` is now `/photographs`. The old addresses redirect.
+- The CV facts now come from the CV bank in Notion, not from the old `cv.json`.
+- The chess position on Home is game 71 of `v0.10-vs-stockfish-1700-100g.pgn` in the Nomad repo.
+- The open points are in `PLANS.md`.
+
 ## 2026-12-24
 - Moved the project notes into `CLAUDE.md`, `PLANS.md` and `notes.md`. The open items from the old to-do list are now in `PLANS.md`.
 - Updated the folder name in `GUIDE.txt` after the repo moved to a new folder.
