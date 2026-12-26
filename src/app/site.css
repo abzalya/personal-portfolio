@@ -1,2 +1,13 @@
 /* Only what identity.css (globals.css) does not have. */
 .wiki .foot{margin:14px 0 0}
+.article li{max-width:76ch}
+/* A box for a picture that does not exist yet */
+.empty{width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--empty);color:var(--ink-soft)}
+/* Print: black text, the addresses in words, no empty boxes */
+.print-only{display:none}
+@media print{
+body.wiki{--link:var(--ink);--ink-soft:var(--ink)}
+.print-only{display:inline}
+.wiki h2{break-after:avoid}
+.infobox-picture:has(>.empty){display:none}
+}

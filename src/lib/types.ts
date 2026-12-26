@@ -28,31 +28,3 @@ export interface BlogPost {
 export interface BlogPostWithContent extends BlogPost {
   content: string;
 }
-
-export interface CvExperience {
-  company: string;
-  role: string;
-  period: string;
-  description: string;
-  technologies: string[];
-}
-
-export interface CvEducation {
-  institution: string;
-  degree: string;
-  period: string;
-}
-
-export interface CvProject {
-  name: string;
-  description: string;
-  url: string;
-  technologies: string[];
-}
-
-export interface CvData {
-  experience: CvExperience[];
-  education: CvEducation[];
-  skills: string[];
-  projects: CvProject[];
-}

@@ -1,0 +1,48 @@
+{
+  "portrait": "",
+  "intro": "**Abzal Amirbay** is an electronic engineer who now works with data. He is studying for an MSc in Accounting and Data Analytics at the London School of Economics. He is the author of the chess engine [Nomad](nomad).",
+  "facts": [
+    { "name": "Lives in", "value": "London" },
+    { "name": "Studies", "value": "MSc Accounting and Data Analytics, LSE" },
+    { "name": "Trained as", "value": "Electronic engineer, Warwick" },
+    { "name": "Languages", "value": "English, Kazakh, Russian, some Turkish" },
+    { "name": "Known for", "value": "[Nomad](nomad), [Echo](echo), [FPL Gaffer](fpl)" }
+  ],
+  "education": [
+    "**London School of Economics**, MSc Accounting and Data Analytics, 2026 to 2027. Courses include forensic accounting, data for data scientists, computational text analysis with large language models, and the accounting of mergers and acquisitions.",
+    "**University of Warwick**, MEng Electrical and Electronic Engineering, 2019 to 2024, upper second class honours. The degree included a year in industry."
+  ],
+  "career": [
+    {
+      "company": "Inelco Hunter",
+      "role": "embedded and electronic engineer",
+      "from": "March 2025",
+      "to": "July 2026",
+      "points": [
+        "Cut material and carriage costs by about 50%, by structuring the cost data and testing scenarios against it.",
+        "Turned open questions from ten or more stakeholders into data sets and clear measures.",
+        "Studied validation data to find what made systems fail, and ranked the fixes.",
+        "Delivered 100% of the work on time, by tracking milestones, risks and dependencies."
+      ]
+    },
+    {
+      "company": "Potenza Technology",
+      "group": "Iveco Group",
+      "role": "electronics hardware engineer",
+      "from": "September 2022",
+      "to": "September 2023",
+      "points": [
+        "Showed senior leadership how a new method could cut production errors by up to 50%.",
+        "Owned testing and validation from start to finish.",
+        "Built a low-cost way to test in house, which cut operating costs."
+      ]
+    }
+  ],
+  "projects": [
+    "[FPL Gaffer](fpl). Takes live data on about 818 footballers, forecasts points three gameweeks ahead and picks a legal 15 player squad. Python, PostgreSQL, dbt, scikit-learn, FastAPI, Next.js.",
+    "[Nomad](nomad). A chess engine written from scratch in Python, about 1900 Elo. Tuning cut its search time by about 45%. Python, cutechess-cli.",
+    "[Echo](echo). A chess bot that imitates one player, built from a personal archive of more than 8,000 games. Python, Maia, lc0."
+  ],
+  "skills": "**Data:** Python, SQL, dbt, machine learning, hypothesis testing, Excel, Tableau, MATLAB. **Software:** Docker, Linux, Git, C and C++, JavaScript, TypeScript, HTML, CSS.",
+  "outside": "He takes [photographs](photographs), climbs mountains, plays chess and the piano, and follows the Premier League. His other interests are Ironman triathlon and gaming."
+}

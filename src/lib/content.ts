@@ -6,7 +6,6 @@ import type {
   ProjectWithContent,
   BlogPost,
   BlogPostWithContent,
-  CvData,
 } from "./types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -84,10 +83,4 @@ export function getBlogPostBySlug(slug: string): BlogPostWithContent {
     coverImage: data.coverImage,
     content,
   } as BlogPostWithContent;
-}
-
-export function getCvData(): CvData {
-  const filePath = path.join(CONTENT_DIR, "coding", "cv.json");
-  const raw = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(raw) as CvData;
 }
