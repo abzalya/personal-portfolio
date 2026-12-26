@@ -3,6 +3,13 @@
 .article li{max-width:76ch}
 /* A box for a picture that does not exist yet */
 .empty{width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--empty);color:var(--ink-soft)}
+/* A tile and a button that are links, and a photograph that uses the full width of the panel */
+.wiki a.tile{color:inherit;text-decoration:none}
+.tile:hover .tile-name{text-decoration:underline}
+.tile-frame img{width:auto;height:auto}
+.wiki a.button{display:flex;align-items:center;color:var(--ink);text-decoration:none}
+.columns>.photo{max-width:none}
+.photo img{height:auto}
 /* Print: black text, the addresses in words, no empty boxes */
 .print-only{display:none}
 @media print{

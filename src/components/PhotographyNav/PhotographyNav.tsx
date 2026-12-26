@@ -5,7 +5,7 @@ import styles from "./PhotographyNav.module.css";
 export default function PhotographyNav() {
   return (
     <header className={styles.header}>
-      <Link href="/photography" className={styles.name}>
+      <Link href="/photographs" className={styles.name}>
         Abzal Amirbay
       </Link>
       <nav className={styles.nav}>
