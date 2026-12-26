@@ -1,6 +1,18 @@
 import list from "../../content/photographs.json";
 
-export type Photograph = (typeof list)[number];
+export interface Photograph {
+  file: string;
+  name: string;
+  place: string;
+  year: string;
+  takenOn: string;
+  camera: string;
+  subject: string;
+  blackAndWhite: boolean;
+  alt: string;
+  width: number;
+  height: number;
+}
 
 export const PHOTOGRAPHS: Photograph[] = list;
 
@@ -24,7 +36,7 @@ export const TABS = [
     { id: "black-and-white", label: "Black and white", has: (p: Photograph) => p.blackAndWhite },
     { id: "mountains", label: "Mountains", has: (p: Photograph) => p.subject === "mountains" },
     { id: "city", label: "City", has: (p: Photograph) => p.subject === "city" },
-  ].filter((tab) => list.filter(tab.has).length >= 3),
+  ].filter((tab) => PHOTOGRAPHS.filter(tab.has).length >= 3),
 ];
 
 export function tabOf(show: string | null) {
