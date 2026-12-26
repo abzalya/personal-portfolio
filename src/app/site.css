@@ -9,7 +9,7 @@
 .tile-frame img{width:auto;height:auto}
 .wiki a.button{display:flex;align-items:center;color:var(--ink);text-decoration:none}
 .columns>.photo{max-width:none}
-.photo img{height:auto}
+.figure img{height:auto}
 /* Print: black text, the addresses in words, no empty boxes */
 .print-only{display:none}
 @media print{

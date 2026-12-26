@@ -25,6 +25,7 @@ export function getProjects(): Project[] {
         thumbnail: data.thumbnail,
         heroImage: data.heroImage,
         images: data.images ?? [],
+        placeholder: data.placeholder ?? false,
         order: data.order ?? 0,
       } as Project;
     })
@@ -47,6 +48,7 @@ export function getProjectBySlug(slug: string): ProjectWithContent {
     thumbnail: data.thumbnail,
     heroImage: data.heroImage,
     images: data.images ?? [],
+    placeholder: data.placeholder ?? false,
     order: data.order ?? 0,
     content,
   } as ProjectWithContent;

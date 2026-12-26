@@ -1,5 +1,5 @@
-import PhotographyNav from "@/components/PhotographyNav/PhotographyNav";
 import Footer from "@/components/Footer/Footer";
+import SiteHeader from "@/components/SiteHeader/SiteHeader";
 
 export default function PhotographyLayout({
   children,
@@ -7,10 +7,10 @@ export default function PhotographyLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <PhotographyNav />
-      <main>{children}</main>
+    <div className="page">
+      <SiteHeader />
+      {children}
       <Footer />
-    </>
+    </div>
   );
 }

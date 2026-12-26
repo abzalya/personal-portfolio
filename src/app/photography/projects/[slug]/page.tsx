@@ -1,19 +1,25 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getProjects, getProjectBySlug } from "@/lib/content";
 import ImageGrid from "@/components/ImageGrid/ImageGrid";
 import ProjectNav from "@/components/ProjectNav/ProjectNav";
-import styles from "./page.module.css";
+
+interface ProjectPageProps {
+  params: Promise<{ slug: string }>;
+}
 
 export function generateStaticParams() {
   const projects = getProjects();
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export default async function ProjectPage({
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: ProjectPageProps): Promise<Metadata> {
+  return { title: getProjectBySlug((await params).slug).title };
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   const allProjects = getProjects();
@@ -25,29 +31,27 @@ export default async function ProjectPage({
       : null;
 
   return (
-    <article>
-      <div className={styles.hero}>
+    <main className="panel">
+      <h1>{project.title}</h1>
+      {project.placeholder ? (
+        <p>
+          <b>This project has no photographs yet.</b> The grey boxes hold their
+          places.
+        </p>
+      ) : (
+        <p>{project.description}</p>
+      )}
+      <figure className="figure">
         <Image
           src={project.heroImage}
           alt={project.title}
-          fill
+          width={1600}
+          height={900}
           priority
-          sizes="100vw"
         />
-      </div>
-
-      <div className={styles.content}>
-        <h1 className={styles.title}>&ldquo;{project.title}&rdquo;</h1>
-        <p className={styles.description}>{project.description}</p>
-
-        {project.images.length > 0 && (
-          <div className={styles.gallery}>
-            <ImageGrid images={project.images} columns={3} />
-          </div>
-        )}
-
-        <ProjectNav prev={prev} next={next} />
-      </div>
-    </article>
+      </figure>
+      {project.images.length > 0 && <ImageGrid images={project.images} />}
+      <ProjectNav prev={prev} next={next} />
+    </main>
   );
 }

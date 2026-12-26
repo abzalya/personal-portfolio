@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Project } from "@/lib/types";
-import styles from "./ProjectNav.module.css";
 
 interface ProjectNavProps {
   prev: Project | null;
@@ -9,28 +8,19 @@ interface ProjectNavProps {
 
 export default function ProjectNav({ prev, next }: ProjectNavProps) {
   return (
-    <nav className={styles.nav}>
-      {prev ? (
-        <Link
-          href={`/photography/projects/${prev.slug}`}
-          className={styles.link}
-        >
-          <span className={styles.arrow}>&larr;</span>
-          <span>{prev.title}</span>
+    <nav className="button-row" aria-label="Photo projects">
+      <Link href="/photography/projects" className="button">
+        All projects
+      </Link>
+      {prev && (
+        <Link href={`/photography/projects/${prev.slug}`} className="button">
+          Previous: {prev.title}
         </Link>
-      ) : (
-        <span />
       )}
-      {next ? (
-        <Link
-          href={`/photography/projects/${next.slug}`}
-          className={`${styles.link} ${styles.next}`}
-        >
-          <span>{next.title}</span>
-          <span className={styles.arrow}>&rarr;</span>
+      {next && (
+        <Link href={`/photography/projects/${next.slug}`} className="button">
+          Next: {next.title}
         </Link>
-      ) : (
-        <span />
       )}
     </nav>
   );

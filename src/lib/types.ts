@@ -10,6 +10,7 @@ export interface Project {
   thumbnail: string;
   heroImage: string;
   images: ProjectImage[];
+  placeholder: boolean;
   order: number;
 }
 

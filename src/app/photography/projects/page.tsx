@@ -1,17 +1,20 @@
+import type { Metadata } from "next";
 import { getProjects } from "@/lib/content";
 import ProjectCard from "@/components/ProjectCard/ProjectCard";
-import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "Photo projects" };
 
 export default function ProjectsPage() {
   const projects = getProjects();
 
   return (
-    <div className={styles.page}>
-      <div className={styles.grid}>
+    <main className="panel">
+      <h1>Photo projects</h1>
+      <div className="gallery">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
-    </div>
+    </main>
   );
 }
