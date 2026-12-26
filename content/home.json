@@ -1,0 +1,48 @@
+{
+  "tagline": "Engineer, now working with data. London.",
+  "hello": [
+    "**I build things that work something out.** A chess engine that finds a move, a model that picks a fantasy football squad, a bot that plays chess the way I do.",
+    "I trained as an electronic engineer at [Warwick](cv), worked as one for more than two years, and now study [Accounting and Data Analytics at LSE](cv).",
+    "Away from the desk I take [photographs](photographs), climb mountains and play the piano."
+  ],
+  "board": {
+    "fen": "rn1q1r2/pp3kNp/2pbB3/6Q1/3P4/2N3P1/PPP2P1P/R1B1K2R",
+    "marks": ["c4", "e6"],
+    "label": "Chess position. White's bishop on e6 gives checkmate to the black king on f7.",
+    "caption": "Nomad, my chess engine, is White and has just mated a Stockfish held to 1700 Elo. Nomad now plays at about 1900 Elo. [Play it](nomad)"
+  },
+  "projects": [
+    {
+      "name": "Nomad",
+      "link": "nomad",
+      "what": "Chess engine written from scratch in Python",
+      "state": "Playable"
+    },
+    {
+      "name": "Echo",
+      "link": "echo",
+      "what": "Chess bot that plays like me, from over 8,000 of my games",
+      "state": "Playable"
+    },
+    {
+      "name": "FPL Gaffer",
+      "link": "fpl",
+      "what": "Forecasts points and picks a 15 player squad under budget",
+      "state": "In progress"
+    }
+  ],
+  "now": {
+    "updated": "2026-12-26",
+    "list": [
+      "Studying for the MSc in Accounting and Data Analytics at LSE",
+      "Getting FPL Gaffer ready to run on a server"
+    ]
+  },
+  "history": [
+    { "year": "2026", "what": "Started at LSE. Put Nomad and Echo online. Started FPL Gaffer" },
+    { "year": "2025", "what": "Joined Inelco Hunter as an embedded and electronic engineer" },
+    { "year": "2024", "what": "Finished the MEng at Warwick" },
+    { "year": "2022", "what": "Joined Potenza Technology for a year as an electronics hardware engineer" },
+    { "year": "2019", "what": "Started at Warwick" }
+  ]
+}
