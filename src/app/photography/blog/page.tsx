@@ -1,18 +1,18 @@
+import type { Metadata } from "next";
 import { getBlogPosts } from "@/lib/content";
 import BlogPostCard from "@/components/BlogPostCard/BlogPostCard";
-import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "Blog" };
 
 export default function BlogPage() {
   const posts = getBlogPosts();
 
   return (
-    <div className={styles.page}>
-      <h1 className={styles.title}>Blog</h1>
-      <div className={styles.list}>
-        {posts.map((post) => (
-          <BlogPostCard key={post.slug} post={post} />
-        ))}
-      </div>
-    </div>
+    <main className="panel">
+      <h1>Blog</h1>
+      {posts.map((post) => (
+        <BlogPostCard key={post.slug} post={post} />
+      ))}
+    </main>
   );
 }

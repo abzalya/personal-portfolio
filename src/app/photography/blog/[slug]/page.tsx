@@ -1,35 +1,33 @@
+import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/content";
-import styles from "./page.module.css";
+import PostDate from "@/components/PostDate/PostDate";
+
+interface BlogPostPageProps {
+  params: Promise<{ slug: string }>;
+}
 
 export function generateStaticParams() {
   const posts = getBlogPosts();
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export default async function BlogPostPage({
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: BlogPostPageProps): Promise<Metadata> {
+  const post = getBlogPostBySlug((await params).slug);
+  return { title: post.title, description: post.excerpt };
+}
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
   return (
-    <article className={styles.page}>
-      <header className={styles.header}>
-        <time className={styles.date}>
-          {new Date(post.date).toLocaleDateString("en-GB", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}
-        </time>
-        <h1 className={styles.title}>{post.title}</h1>
-      </header>
-      <div className={styles.content}>
-        <MDXRemote source={post.content} />
-      </div>
-    </article>
+    <main className="panel article">
+      <h1>{post.title}</h1>
+      <PostDate date={post.date} />
+      <MDXRemote source={post.content} />
+    </main>
   );
 }
