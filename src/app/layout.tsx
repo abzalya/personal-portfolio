@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import "./old.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Abzal Amirbay",
-  description: "Photography & Code",
+  title: { default: "Abzal Amirbay", template: "%s, Abzal Amirbay" },
+  description: "Engineer, now working with data. London.",
 };
 
 export default function RootLayout({
@@ -12,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en-GB">
+      <body className="wiki">{children}</body>
     </html>
   );
 }
