@@ -1,8 +1,12 @@
 import site from "../../content/site.json";
 
 const inDev = process.env.NODE_ENV === "development";
-const chess = process.env.CHESS_URL || (inDev ? "http://localhost:3001" : "");
-const fpl = process.env.FPL_URL || (inDev ? "http://localhost:3002" : "");
+const chess = address(process.env.CHESS_URL, "http://localhost:3001");
+const fpl = address(process.env.FPL_URL, "http://localhost:3002");
+
+function address(value: string | undefined, inDevelopment: string) {
+  return (value || (inDev ? inDevelopment : "")).replace(/\/+$/, "");
+}
 
 // The names that content files can use as a link target. An empty address gives the words without a link.
 export const LINKS: Record<string, string> = {
@@ -13,8 +17,8 @@ export const LINKS: Record<string, string> = {
   "photo-projects": "/photography/projects",
   blog: "/photography/blog",
   contact: "/photography/contact",
-  nomad: chess && `${chess}/play?opponent=nomad`,
-  echo: chess && `${chess}/play?opponent=echo`,
+  nomad: chess && `${chess}/?opponent=nomad`,
+  echo: chess && `${chess}/?opponent=echo`,
   fpl,
   source: `${site.github}/personal-portfolio`,
   github: site.github,
