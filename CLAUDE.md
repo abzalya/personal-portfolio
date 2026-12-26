@@ -7,6 +7,9 @@
 - `npx tsc --noEmit`: type check, the only quick check. There is no linter and there are no tests.
 - `npm run build`: production build. Run it before publishing, because it also renders every page.
 
+## Commits
+- Never put a whole job in one big commit. Make one commit for each step that stands on its own.
+
 ## Gotchas
 - Every page is rendered at build time from the files in `content/`. On a production server, a content edit shows only after a new build.
 - `src/lib/content.ts` reads files with `fs`, so only server components can use it. There are no client components yet.
