@@ -1,5 +1,10 @@
 # Notes
 
+## 2026-12-29
+- Decisions: the photo projects and the blog are hidden behind a switch in `content/site.json`. The contact page, the photograph `000092750021` and the unused images are gone. They are in git history.
+- Nomad stays at "about 1900 Elo" on the pages, as in the CV bank. Its last match says about 1840.
+- `README.md` is the short guide. `GUIDE.txt` has the details.
+
 ## 2026-12-26
 - Changed the whole site to the design of the skill `abzal-identity`. The commit before this work is `bf88e93e3288b621bae10b2946205ec3975bbc64`.
 - `/coding` is now `/cv`, and `/photography` is now `/photographs`. The old addresses redirect.
