@@ -30,8 +30,9 @@ function Grid({ show }: { show: string | null }) {
       <main className="panel">
         <h1>Photographs</h1>
         <p aria-live="polite">
-          {photos.length} {one ? "file" : "files"} in this category. Click{" "}
-          {one ? "it" : "one"} for the full size and its details.
+          {photos.length === 0
+            ? "No photographs here yet."
+            : `${photos.length} ${one ? "file" : "files"} in this category. Click ${one ? "it" : "one"} for the full size and its details.`}
         </p>
         <div className="gallery">
           {photos.map((photo) => (
