@@ -16,7 +16,6 @@ export const LINKS: Record<string, string> = {
   cv: "/cv",
   "photo-projects": site.show.photoProjects ? "/photography/projects" : "",
   blog: site.show.blog ? "/photography/blog" : "",
-  contact: "/photography/contact",
   nomad: chess && `${chess}/?opponent=nomad`,
   echo: chess && `${chess}/?opponent=echo`,
   fpl,
