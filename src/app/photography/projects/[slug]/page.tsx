@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import site from "../../../../../content/site.json";
 import { getProjects, getProjectBySlug } from "@/lib/content";
 import ImageGrid from "@/components/ImageGrid/ImageGrid";
 import ProjectNav from "@/components/ProjectNav/ProjectNav";
@@ -8,7 +9,11 @@ interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// An address without a file gives "not found". So does every address while the switch in content/site.json is off.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
+  if (!site.show.photoProjects) return [];
   const projects = getProjects();
   return projects.map((p) => ({ slug: p.slug }));
 }

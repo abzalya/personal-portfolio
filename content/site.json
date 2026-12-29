@@ -2,5 +2,9 @@
   "email": "aamirbay@me.com",
   "github": "https://github.com/abzalya",
   "linkedin": "",
-  "instagram": ""
+  "instagram": "",
+  "show": {
+    "photoProjects": false,
+    "blog": false
+  }
 }

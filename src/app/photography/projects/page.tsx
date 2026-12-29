@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import site from "../../../../content/site.json";
 import { getProjects } from "@/lib/content";
 import ProjectCard from "@/components/ProjectCard/ProjectCard";
 
 export const metadata: Metadata = { title: "Photo projects" };
 
 export default function ProjectsPage() {
+  if (!site.show.photoProjects) notFound();
   const projects = getProjects();
 
   return (

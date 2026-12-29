@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import site from "../../../../../content/site.json";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/content";
 import PostDate from "@/components/PostDate/PostDate";
 
@@ -7,7 +8,11 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// An address without a file gives "not found". So does every address while the switch in content/site.json is off.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
+  if (!site.show.blog) return [];
   const posts = getBlogPosts();
   return posts.map((p) => ({ slug: p.slug }));
 }
