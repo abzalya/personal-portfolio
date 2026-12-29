@@ -33,14 +33,14 @@ personal-portfolio/
 |   |-- home.json                 Home page: text, chess position, projects, Now, History
 |   |-- cv.json                   CV page
 |   |-- photographs.json          Photographs: one entry for each file
-|   |-- site.json                 Email, GitHub, LinkedIn and Instagram addresses
+|   |-- site.json                 Addresses, and the switches of the photo projects and the blog
 |   |-- blog/                     One .mdx file for each blog post
 |   `-- photography/projects/     One .mdx file for each photo project
 |
 |-- public/
 |   |-- photographs/full/         Photographs, 2400px on the long side
 |   |-- photographs/small/        The same photographs, 400px wide
-|   `-- images/photography/       Images of the photo projects, and older files
+|   `-- images/photography/       Images of the photo projects
 |
 |-- scripts/add-photograph.mjs    Makes the two copies of a photograph and its entry
 |
@@ -52,7 +52,7 @@ personal-portfolio/
 |   |-- cv/page.tsx               CV (/cv)
 |   |-- photographs/page.tsx      Photographs (/photographs)
 |   |-- photographs/[id]/page.tsx One photograph (/photographs/first-light)
-|   |-- photography/              Photo projects, blog and contact
+|   |-- photography/              Photo projects and blog
 |   `-- not-found.tsx             The page for an address that does not exist
 |
 |-- src/components/               REUSABLE PARTS
@@ -63,10 +63,9 @@ personal-portfolio/
 |   |-- PageLink                  A link to a name from src/lib/links.ts
 |   |-- Text                      Shows **bold** and [words](target) from a content file
 |   |-- Photographs               The grid, the tabs and one open photograph
-|   |-- Footer                    Links to the photo projects, blog and contact
+|   |-- Footer                    Links to the photo projects, blog and Instagram
 |   |-- ImageGrid, ProjectCard, ProjectNav      Parts of the photo projects
-|   |-- BlogPostCard, PostDate                  Parts of the blog
-|   `-- InstagramIcon             Not used. The identity uses words, not icons
+|   `-- BlogPostCard, PostDate                  Parts of the blog
 |
 |-- src/lib/
 |   |-- links.ts                  The names that you can use as a link target
@@ -74,7 +73,7 @@ personal-portfolio/
 |   |-- content.ts                Reads the .mdx files
 |   `-- types.ts                  Types of the .mdx files
 |
-|-- .env.example                  The addresses of the other two sites
+|-- .env.example                  Only to replace the addresses of the other two sites
 `-- next.config.ts                Redirects from the old addresses
 
 
@@ -91,9 +90,9 @@ personal-portfolio/
   /photography/projects/bench     One photo project
   /photography/blog               Blog
   /photography/blog/first-post    One blog post
-  /photography/contact            Contact
 
-  /coding goes to /cv. /photography goes to /photographs.
+  The photo projects and the blog are hidden now, and give "not found". Section 9 tells how to show them.
+  /coding goes to /cv. /photography goes to /photographs. /photography/contact goes to Home.
 
 
 =====================================
@@ -109,7 +108,7 @@ In home.json and cv.json you can use two marks inside the text:
   [words](target)     makes a link
 
 The target is a full address or one of these names:
-home, projects, photographs, cv, photo-projects, blog, contact,
+home, projects, photographs, cv, photo-projects, blog,
 nomad, echo, fpl, source, github, linkedin, instagram, email
 
 If the address behind a name is empty, the page shows the words without a link.
@@ -215,7 +214,6 @@ An empty address hides the link everywhere.
 
   Home      GitHub, LinkedIn, Instagram and Email, in the box "elsewhere"
   CV        Email and LinkedIn, in the Contact row
-  Contact   All four
   Footer    Instagram, below the photography pages
 
 
@@ -223,21 +221,18 @@ An empty address hides the link everywhere.
 8. HOW TO LINK TO THE CHESS SITE AND FPL GAFFER
 =====================================
 
-The site reads two addresses when you build it:
+The addresses are "chess" and "fpl" in content/site.json.
 
-  CHESS_URL   The chess site (Nomad and Echo)
-  FPL_URL     FPL Gaffer
-
-On your computer: copy .env.example to .env.local and fill it in.
-On a server: set the same names before "npm run build".
-
-With "npm run dev" and no address, the links go to http://localhost:3001 and http://localhost:3002.
-In a build with no address, the page shows the name without a link.
+With "npm run dev", the links go to http://localhost:3001 and http://localhost:3002.
+To use other addresses, set CHESS_URL and FPL_URL. See .env.example.
 
 
 =====================================
 9. HOW TO ADD OR EDIT A PHOTO PROJECT
 =====================================
+
+The photo projects and the blog are HIDDEN. To show them, open content/site.json
+and change "photoProjects" or "blog" from false to true.
 
   Step 1: Put the images in public/images/photography/projects/my-project/
 
