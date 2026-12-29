@@ -1,11 +1,11 @@
 import site from "../../content/site.json";
 
 const inDev = process.env.NODE_ENV === "development";
-const chess = address(process.env.CHESS_URL, "http://localhost:3001");
-const fpl = address(process.env.FPL_URL, "http://localhost:3002");
+const chess = address(process.env.CHESS_URL, "http://localhost:3001", site.chess);
+const fpl = address(process.env.FPL_URL, "http://localhost:3002", site.fpl);
 
-function address(value: string | undefined, inDevelopment: string) {
-  return (value || (inDev ? inDevelopment : "")).replace(/\/+$/, "");
+function address(value: string | undefined, inDevelopment: string, published: string) {
+  return (value || (inDev ? inDevelopment : published)).replace(/\/+$/, "");
 }
 
 // The names that content files can use as a link target. An empty address gives the words without a link.
